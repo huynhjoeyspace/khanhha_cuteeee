@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thứ cn này mình đi date nheee 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Playfair+Display:wght@500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd1dc,#ffe6f0,#fff0f5);
+height:100vh;
+overflow:hidden;
+color:#5a3e46;
+}
+
+/* background */
+.bg-love{
+position:fixed;
+width:100%;
+height:100%;
+background:url('https://images.unsplash.com/photo-1518199266791-5375a83190b7') center/cover;
+opacity:0.12;
+z-index:-1;
+}
+
+/* PAGE 1 FONT */
+#page1 h1{
+font-family:'Playfair Display', serif;
+font-size:34px;
+letter-spacing:1px;
+}
+
+#page1 h2{
+font-size:20px;
+color:#ff4d6d;
+}
+
+#page1 p{
+font-size:16px;
+}
+
+/* typing */
+.typing{
+white-space:nowrap;
+overflow:hidden;
+border-right:2px solid #ff4d6d;
+width:0;
+animation:typing 3s steps(40,end) forwards, blink .7s infinite;
+}
+@keyframes typing{to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* sparkle */
+.sparkle{
+position:fixed;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:sparkle 3s infinite;
+}
+@keyframes sparkle{
+0%{transform:scale(0)}
+50%{transform:scale(1.6)}
+100%{transform:scale(0)}
+}
+
+/* floating hearts */
+.bg-heart{
+position:fixed;
+font-size:18px;
+opacity:0.5;
+animation:floatHeart 8s linear infinite;
+}
+@keyframes floatHeart{
+0%{transform:translateY(100vh);opacity:0}
+50%{opacity:0.7}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* card */
+.card{
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(14px);
+padding:45px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 25px 60px rgba(0,0,0,0.15);
+max-width:650px;
+}
+
+h1{color:#c94f7c;}
+h2{
+font-family:'Dancing Script';
+font-size:34px;
+color:#ff4d6d;
+}
+
+/* link */
+a{
+color:#ff4d6d;
+text-decoration:none;
+position:relative;
+}
+
+a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-3px;
+width:0%;
+height:2px;
+background:#ff4d6d;
+transition:0.3s;
+}
+
+a:hover::after{
+width:100%;
+}
+
+/* buttons */
+button{
+padding:13px 28px;
+margin:12px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.1)}
+
+.yes{
+background:linear-gradient(135deg,#ff4d6d,#ff7a9c);
+color:white;
+}
+
+.no{
+background:#ffd6e0;
+color:#c94f7c;
+}
+
+.next{
+background:#ff6b81;
+color:white;
+}
+
+/* cat */
+.cat{
+width:260px;
+border-radius:20px;
+animation:floatCat 4s infinite;
+}
+@keyframes floatCat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+/* gallery */
+.photo-row{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.memory{
+width:170px;
+border-radius:15px;
+transition:0.4s;
+}
+
+.memory:hover{
+transform:scale(1.15) rotate(2deg);
+}
+
+/* popup */
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+padding:30px;
+border-radius:20px;
+transition:.4s;
+}
+
+.popup.show{
+transform:translate(-50%,-50%) scale(1);
+}
+
+/* page */
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:.8s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:translateY(40px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-love"></div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c93d6cdd0.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<div class="card">
+
+<h1>💌 Lời mời đặc biệt</h1>
+
+<p class="typing">CN này em muốn mời chị đi ăn tối ❤️</p>
+
+<h2>Mình đi ăn đồ nhật chị nhé?💖</h2>
+
+<a href="https://unatotovietnam.com/" target="_blank">
+Izakaya Unatoto 
+</a>
+
+<br><br>
+
+<button class="yes" onclick="accept()">Chị đồng ý 💖</button>
+<button class="no" id="noBtn">Để chị suy nghĩ</button>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+<div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center;">
+
+<div class="card">
+<h1>Timeline 💫</h1>
+
+<p>17:30 — Đón chị 🚗</p>
+<p>18:30 — Ăn tối 🍽</p>
+<p>20:00 — Đi dạo 😈</p>
+<p>22:00 — Đưa chị về 🌙</p>
+
+<button class="next" onclick="nextPage()">Tiếp ➜</button>
+</div>
+
+<img class="cat" src="anh-meme-meo-tang-hoa.jpg">
+
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+<div class="card">
+
+<h1>Kết buổi tối 🌙</h1>
+
+<div class="photo-row">
+<img class="memory" src="anh-meme-tang-hoa.jpg">
+<img class="memory" src="meme-tang-hoa-cuc.jpg">
+<img class="memory" src="meme-tang-hoa-huong-duong.jpg">
+</div>
+
+<p>Cảm ơn chị đã dành thời gian 💗</p>
+<p>Em hi vọng buổi đi chơi này sẽ làm chị cười nhiều hơn 💖</p>
+
+</div>
+</div>
+
+<div class="popup" id="popup">
+<h2>Yayyy 💖</h2>
+<p>Em biết chị sẽ đồng ý mà 😏</p>
+</div>
+
+<script>
+
+/* sparkle */
+for(let i=0;i<30;i++){
+let s=document.createElement("div")
+s.className="sparkle"
+s.style.left=Math.random()*100+"vw"
+s.style.top=Math.random()*100+"vh"
+document.body.appendChild(s)
+}
+
+/* floating hearts */
+setInterval(()=>{
+let h=document.createElement("div")
+h.className="bg-heart"
+h.innerHTML="💗"
+h.style.left=Math.random()*100+"vw"
+document.body.appendChild(h)
+setTimeout(()=>h.remove(),8000)
+},800)
+
+/* 💖 HEART FOLLOW CURSOR (ANTI LAG) */
+document.addEventListener("mousemove", function(e){
+
+if(Math.random() > 0.3) return;
+
+let heart = document.createElement("div")
+heart.innerHTML = "💖"
+
+heart.style.position = "fixed"
+heart.style.left = e.clientX + "px"
+heart.style.top = e.clientY + "px"
+heart.style.pointerEvents = "none"
+heart.style.fontSize = "18px"
+heart.style.transition = "all 0.8s ease"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.style.transform = "translateY(-60px) scale(1.5)"
+heart.style.opacity = "0"
+},10)
+
+setTimeout(()=>heart.remove(),800)
+
+})
+
+/* accept */
+function accept(){
+document.getElementById("popup").classList.add("show")
+
+setTimeout(()=>{
+document.getElementById("popup").classList.remove("show")
+document.getElementById("page1").classList.add("hidden")
+document.getElementById("page2").classList.remove("hidden")
+},1500)
+}
+
+function nextPage(){
+document.getElementById("page2").classList.add("hidden")
+document.getElementById("page3").classList.remove("hidden")
+}
+
+/* no button troll */
+let noBtn=document.getElementById("noBtn")
+noBtn.addEventListener("mouseover",function(){
+this.style.position="absolute"
+this.style.left=Math.random()*80+"%"
+this.style.top=Math.random()*80+"%"
+})
+
+</script>
+
+</body>
+</html>
